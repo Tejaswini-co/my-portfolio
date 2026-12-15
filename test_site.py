@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+import unittest
 
 ROOT = Path(__file__).resolve().parent
 HTML_FILE = ROOT / "index.html"
@@ -39,40 +40,38 @@ class PortfolioParser(HTMLParser):
             self.title_text.append(data)
 
 
-def test_portfolio_html_has_basic_metadata():
-    parser = PortfolioParser()
-    parser.feed(HTML_FILE.read_text(encoding="utf-8"))
-    parser.close()
-    assert parser.lang, "The HTML document should declare its language."
-    assert parser.title_seen and "".join(parser.title_text).strip(), "The page should have a non-empty title."
+class PortfolioSmokeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.parser = PortfolioParser()
+        cls.parser.feed(HTML_FILE.read_text(encoding="utf-8"))
+        cls.parser.close()
 
+    def test_document_has_language_and_title(self):
+        self.assertTrue(self.parser.lang, "The HTML document should declare its language.")
+        self.assertTrue(
+            self.parser.title_seen and "".join(self.parser.title_text).strip(),
+            "The page should have a non-empty title.",
+        )
 
-def test_local_assets_and_pages_exist():
-    parser = PortfolioParser()
-    parser.feed(HTML_FILE.read_text(encoding="utf-8"))
-    parser.close()
-    missing = []
-    for reference in parser.references:
-        parsed = urlparse(reference)
-        if parsed.scheme or parsed.netloc or reference.startswith("#"):
-            continue
-        path = (ROOT / parsed.path).resolve()
-        if parsed.path and not path.exists():
-            missing.append(reference)
-    assert not missing, "Missing local resources: " + ", ".join(sorted(set(missing)))
+    def test_local_assets_and_pages_exist(self):
+        missing = []
+        for reference in self.parser.references:
+            parsed = urlparse(reference)
+            if parsed.scheme or parsed.netloc or reference.startswith("#"):
+                continue
+            path = (ROOT / parsed.path).resolve()
+            if parsed.path and not path.exists():
+                missing.append(reference)
+        self.assertFalse(missing, "Missing local resources: " + ", ".join(sorted(set(missing))))
 
-
-def test_internal_navigation_targets_exist():
-    parser = PortfolioParser()
-    parser.feed(HTML_FILE.read_text(encoding="utf-8"))
-    parser.close()
-    missing = [
-        ref[1:] for ref in parser.references
-        if ref.startswith("#") and ref[1:] not in parser.ids
-    ]
-    assert not missing, "Missing in-page targets: " + ", ".join(sorted(set(missing)))
+    def test_internal_navigation_targets_exist(self):
+        missing = [
+            ref[1:] for ref in self.parser.references
+            if ref.startswith("#") and ref[1:] not in self.parser.ids
+        ]
+        self.assertFalse(missing, "Missing in-page targets: " + ", ".join(sorted(set(missing))))
 
 
 if __name__ == "__main__":
-    import unittest
     unittest.main()
