@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">RAG PDF Chatbot illustration</title>
+<desc id="desc">PDF documents are processed into semantic vectors and used by an AI assistant to answer questions.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101c35"/><stop offset="1" stop-color="#243c66"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63e6d3"/><stop offset="1" stop-color="#6ea8ff"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#050b18" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1200" height="800" rx="34" fill="url(#bg)"/>
+<circle cx="1020" cy="120" r="190" fill="#6ea8ff" opacity=".08"/><circle cx="170" cy="690" r="210" fill="#63e6d3" opacity=".07"/>
+<g fill="none" stroke="#91a9d1" stroke-width="3" opacity=".6"><path d="M340 390 C420 390 420 390 490 390"/><path d="M710 390 C770 390 770 390 835 390"/></g>
+<g filter="url(#shadow)">
+  <rect x="105" y="205" width="250" height="355" rx="24" fill="#f7f9ff"/>
+  <path d="M285 205v72h70" fill="#dce7fb"/><path d="M285 205v72h70" fill="none" stroke="#b7c9e8" stroke-width="4"/>
+  <rect x="145" y="320" width="115" height="38" rx="10" fill="#e74f67"/><text x="202" y="346" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">PDF</text>
+  <g stroke="#a7b7d0" stroke-width="10" stroke-linecap="round"><path d="M145 405h170"/><path d="M145 450h145"/><path d="M145 495h155"/></g>
+  <rect x="130" y="225" width="250" height="355" rx="24" fill="none" stroke="#8fb0e9" stroke-width="3" opacity=".5"/>
+</g>
+<g filter="url(#shadow)">
+  <rect x="475" y="255" width="250" height="270" rx="28" fill="#182b4b" stroke="#5b83b9" stroke-width="3"/>
+  <text x="600" y="315" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#e9f1ff">SEMANTIC SEARCH</text>
+  <g stroke="url(#accent)" stroke-width="5" fill="#63e6d3">
+    <path d="M535 385L590 355 650 385 615 445 555 450Z" fill="none"/>
+    <path d="M590 355L615 445M535 385L650 385M555 450L650 385" fill="none" opacity=".8"/>
+    <circle cx="535" cy="385" r="12"/><circle cx="590" cy="355" r="12"/><circle cx="650" cy="385" r="12"/><circle cx="615" cy="445" r="12"/><circle cx="555" cy="450" r="12"/>
+  </g>
+  <text x="600" y="492" font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#a9c2e8">Embeddings + retrieval</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="830" y="205" width="270" height="355" rx="26" fill="#f7f9ff"/>
+  <rect x="830" y="205" width="270" height="72" rx="26" fill="#dceaff"/>
+  <circle cx="875" cy="241" r="17" fill="#3978d5"/><path d="M866 241h18m-9-9v18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text x="910" y="249" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#1b3153">AI ASSISTANT</text>
+  <rect x="860" y="315" width="195" height="66" rx="16" fill="#e5edfa"/><text x="880" y="355" font-family="Arial,sans-serif" font-size="21" fill="#304765">Ask your PDF...</text>
+  <rect x="875" y="405" width="195" height="112" rx="16" fill="#d9f6ef"/>
+  <text x="900" y="445" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#17695e">Grounded answer</text>
+  <path d="M900 470h145M900 490h115" stroke="#64a99e" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g fill="#dceaff" font-family="Arial,sans-serif" text-anchor="middle"><text x="230" y="640" font-size="28" font-weight="700">DOCUMENTS</text><text x="600" y="640" font-size="28" font-weight="700">RETRIEVE</text><text x="965" y="640" font-size="28" font-weight="700">ANSWER</text></g>
+<text x="600" y="730" font-family="Arial,sans-serif" font-size="26" text-anchor="middle" fill="#91a9d1" letter-spacing="5">RETRIEVAL-AUGMENTED GENERATION</text>
+</svg>
